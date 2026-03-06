@@ -1,0 +1,73 @@
+# Data Layer 配置
+data:
+  # 緩存目錄
+  cache_dir: "data/price_cache"
+  hub_cache_dir: "data/hub_cache"
+  
+  # 數據驗證參數
+  validation:
+    min_data_points: 252        # 最少 1 年數據
+    max_missing_pct: 0.10       # 最多缺失 10%
+    max_quality_issue_pct: 0.05 # 最多 5% 有質量問題
+  
+  # 下載參數
+  download:
+    max_workers: 10             # 並行下載線程數
+    retry_attempts: 3           # 失敗重試次數
+    timeout: 30                 # 超時時間（秒）
+  
+  # Point-in-Time Universe
+  universe:
+    use_historical: true        # 是否使用歷史成分股
+    cache_dir: "data/universe_cache"
+
+    # Technical Indicators 配置
+technical:
+  # RSI
+  rsi_period: 14
+  
+  # MACD
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  
+  # Bollinger Bands
+  bb_period: 20
+  bb_std: 2.0
+  
+  # ATR
+  atr_period: 14
+  
+  # ADX
+  adx_period: 14
+  
+  # Stochastic
+  stoch_k_period: 14
+  stoch_d_period: 3
+  
+  # Moving Averages
+  sma_periods: [20, 50, 200]
+  ema_periods: [12, 26]
+  
+  # 並行處理
+  parallel: true
+  max_workers: 10
+
+# Regime Detection 配置
+regime:
+  # Volatility
+  vol_window: 21
+  vol_percentiles: [0.25, 0.50, 0.75]
+  
+  # Trend
+  trend_sma_fast: 50
+  trend_sma_slow: 200
+  trend_strength_threshold: 0.02
+  
+  # Market Structure
+  adx_threshold: 25
+  bb_width_threshold: 0.04
+  
+  # Correlation
+  correlation_window: 60
+  high_correlation_threshold: 0.7
